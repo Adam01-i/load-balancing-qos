@@ -2,7 +2,7 @@
 
 > **Projet académique --- Master professionnel Systèmes d'Information
 > (M2)**\
-> **Auteur :** Adama Seck\
+> **Auteur :** Adama Seck et Racine Sabaly\
 > **Établissement :** Université Alioune Diop de Bambey (UADB), Sénégal\
 > **Période :** Décembre 2026
 
@@ -1113,7 +1113,7 @@ projet.**
 
 ## Auteur
 
-**Adama Seck**\
+**Adama Seck - Racine Sabaly**\
 Master professionnel Systèmes d'Information (M2)\
 Université Alioune Diop de Bambey --- Sénégal\
 Décembre 2026
