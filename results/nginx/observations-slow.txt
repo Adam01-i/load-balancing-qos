@@ -1,0 +1,30 @@
+EXPERIENCE 3 - NGINX
+===================
+
+Technologie : Nginx
+Strategie : Round Robin
+Endpoint : GET /api/slow
+
+Utilisateurs : 50
+Ramp-up : 10 secondes
+Boucles : 10
+Requetes totales : 500
+
+Debit : 12.59 req/s
+Temps moyen : 3003.85 ms
+Mediane : 3004 ms
+Temps minimum : 3002 ms
+Temps maximum : 3044 ms
+
+Percentiles :
+90% : 3005 ms
+95% : 3006 ms
+99% : 3008.99 ms
+
+Taux d'erreur : 0 %
+
+Conclusion :
+Nginx a traite les 500 requetes sans erreur.
+Les temps de reponse sont tres stables.
+Le temps moyen est d'environ 3 secondes,
+ce qui correspond au traitement de /api/slow.

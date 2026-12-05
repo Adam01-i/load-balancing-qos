@@ -1,0 +1,23 @@
+EXPERIENCE 2 - NGINX
+===================
+
+Technologie : Nginx
+Strategie : Round Robin
+Endpoint : GET /api/info
+
+Utilisateurs : 100
+Ramp-up : 10 secondes
+Boucles : 10
+Requetes totales : 1000
+
+Debit : 100.3 req/s
+Temps moyen : 3 ms
+Temps minimum : 1 ms
+Temps maximum : 53 ms
+Taux d'erreur : 0 %
+
+Conclusion :
+Nginx a traite les 1000 requetes sans erreur.
+Le temps de reponse moyen reste stable par rapport
+a l'experience avec 50 utilisateurs.
+Le debit a presque double.
