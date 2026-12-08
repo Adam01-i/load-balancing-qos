@@ -24,6 +24,9 @@ static_resources:
                             prefix: "/"
                           route:
                             cluster: backend_cluster
+                            hash_policy:
+                              - connection_properties:
+                                  source_ip: true
 
                 http_filters:
                   - name: envoy.filters.http.router
@@ -34,7 +37,7 @@ static_resources:
     - name: backend_cluster
       connect_timeout: 5s
       type: STRICT_DNS
-      lb_policy: ROUND_ROBIN
+      lb_policy: RING_HASH
       load_assignment:
         cluster_name: backend_cluster
         endpoints:
