@@ -910,6 +910,24 @@ exécution.
              100 Débit           25,14 req/s   25,15 req/s
              100 Erreurs                 0 %           0 %
 
+
+### 10.4 Résultats Envoy avec IP Hash
+
+| Scénario | Requêtes | Moyenne | Médiane | P90 | P95 | P99 | Maximum | Débit | Erreurs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Info 50 | 500 | 2,50 ms | 2 ms | 4 ms | 4 ms | 5 ms | 34 ms | 51,62 req/s | 0 % |
+| Info 100 | 1 000 | 2,59 ms | 2 ms | 4 ms | 4 ms | 6 ms | 153 ms | 102,76 req/s | 0 % |
+| Slow 50 | 500 | 3 003,40 ms | 3 003 ms | 3 004 ms | 3 005 ms | 3 018,97 ms | 3 081 ms | 12,61 req/s | 0 % |
+| Slow 100 | 1 000 | 3 002,99 ms | 3 003 ms | 3 004 ms | 3 005 ms | 3 014,99 ms | 3 045 ms | 25,14 req/s | 0 % |
+
+Les quatre scénarios ont été exécutés avec un taux d'erreur nul selon l'assertion HTTP 200 configurée dans JMeter.
+
+Les résultats montrent des temps de réponse proches de ceux observés avec Round Robin. Pour `/api/slow`, la durée reste dominée par le délai applicatif simulé d'environ trois secondes.
+
+IP Hash et Round Robin répondent toutefois à des objectifs différents : Round Robin répartit successivement les requêtes entre les backends, tandis qu'IP Hash privilégie la persistance d'un même backend pour une adresse IP source donnée.
+
+Les tests étant lancés depuis une seule machine, les utilisateurs virtuels JMeter partagent la même adresse IP source. Cette expérience permet donc d'observer l'affinité client-backend, mais pas de mesurer une répartition entre plusieurs adresses IP clientes.
+
 ### 10.3 Interprétation prudente
 
 Dans les huit scénarios exécutés, Nginx et Envoy ont traité toutes les
@@ -1030,8 +1048,9 @@ uniquement les conteneurs `lb-*` concernés.
 ### 12.2 Nombre total de requêtes
 
 -   Nginx : 3 000 requêtes JMeter, 0 % d'erreur.
--   Envoy : 3 000 requêtes JMeter, 0 % d'erreur.
--   Total : 6 000 requêtes sur les huit scénarios, sans erreur HTTP
+-   Envoy Round Robin : 3 000 requêtes JMeter, 0 % d'erreur.
+-   Envoy IP Hash : 3 000 requêtes JMeter, 0 % d'erreur.
+-   Total : 9 000 requêtes sur les douze scénarios, sans erreur HTTP
     détectée par l'assertion configurée.
 
 Les vérifications fonctionnelles par `curl` sont distinctes de ces 6 000
@@ -1088,7 +1107,6 @@ projet.**
 
 ### 14.2 Améliorations complémentaires
 
--   Étudier IP Hash.
 -   Réaliser des tests à 200 et 300 utilisateurs.
 -   Tester une panne backend pendant une campagne JMeter.
 -   Comparer des backends avec des temps de traitement différents.
